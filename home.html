@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pay On -- Customer Billing</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="topdiv">
+        <h1 class="payon">Pay on</h1>
+        <h1 href="#" class="dotdiv">...</h1>
+    </div>
+    <header class="topbar">
+     
+
+      <div class="search-hero">
+        <div class="search-inner">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search" placeholder="Search" aria-label="Search customers" />
+        </div>
+      </div>
+
+      <button id="addButton" class="fab" title="Add customer" aria-label="Add customer">＋</button>
+    </header>
+
+    <main class="container" id="mainContainer">
+      <div id="customersGrid" class="customers-grid" aria-live="polite"></div>
+      <div id="noResults" class="no-results" hidden>No customers found.</div>
+    </main>
+  </div>
+
+  <!-- Add Customer Modal -->
+  <div id="customerModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <button id="closeCustomerModal" class="modal-close" aria-label="Close">✕</button>
+      <h2>Add New Customer</h2>
+      <form id="customerForm">
+        <label>
+          Name *
+          <input name="customerName" id="customerName" required />
+        </label>
+        <label>
+          Phone *
+          <input name="customerPhone" id="customerPhone" required />
+        </label>
+        <label>
+          Initial Balance (optional)
+          <input type="number" step="0.01" name="initialBalance" id="initialBalance" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" id="cancelAddCustomer">Cancel</button>
+          <button type="submit" class="btn primary">Add Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Customer Detail -->
+  <div id="detailOverlay" class="detail-overlay" aria-hidden="true">
+    <div class="detail-card" role="dialog" aria-modal="true">
+      <button id="closeDetail" class="detail-close" aria-label="Close">✕</button>
+
+      <div class="detail-head">
+        <div class="detail-avatar" id="detailAvatar"></div>
+        <div class="detail-meta">
+          <h2 id="detailName"></h2>
+          <div id="detailPhone" class="muted"></div>
+        </div>
+        <div class="detail-balance-wrap">
+          <div class="muted">Current Balance</div>
+          <div id="detailBalance" class="big-balance">₹0.00</div>
+        </div>
+      </div>
+
+      <section class="transactions-section">
+        <div class="transactions-header">
+          <h3>Transaction History</h3>
+          <div class="transaction-controls">
+            <button id="toggleTransactionForm" class="btn small">＋ Add</button>
+          </div>
+        </div>
+
+        <div id="transactionForm" class="transaction-form hidden" aria-hidden="true">
+          <div class="form-row">
+            <label>
+              Credit (Balance amount)
+              <input id="txnCredit" type="number" step="0.01" placeholder="e.g. 1000.00" />
+            </label>
+            <label>
+              Paid (Paid amount)
+              <input id="txnPaid" type="number" step="0.01" placeholder="e.g. 500.00" />
+            </label>
+          </div>
+          <label>
+            Description
+            <input id="txnDescription" placeholder="Payment / Purchase details" />
+          </label>
+          <div class="modal-actions">
+            <button id="cancelTxn" class="btn secondary">Cancel</button>
+            <button id="addTxnBtn" class="btn primary">Add Transaction</button>
+          </div>
+        </div>
+
+        <div class="transactions-table-wrap">
+          <table class="transactions-table" aria-live="polite">
+            <thead>
+              <tr><th>Date</th><th>Credit</th><th>Paid</th><th>Description</th></tr>
+            </thead>
+            <tbody id="transactionsTbody"></tbody>
+          </table>
+          <div id="noTransactions" class="no-results" hidden>No transactions yet.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="home.js"></script>
+</body>
+</html>
